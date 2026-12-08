@@ -1,0 +1,683 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Anuj Garg - B.Tech IoT Student Portfolio">
+    <title>Anuj Garg | Personal Portfolio</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080d1b;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+        header {
+            background: #10182b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #26334d;
+        }
+
+        .navbar {
+            max-width: 1150px;
+            margin: auto;
+            padding: 16px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            color: white;
+        }
+
+        .logo span {
+            color: #00d4ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c4cce0;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 620px;
+            padding: 90px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(120deg, #080d1b, #17294c);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .welcome,
+        .section-heading p {
+            color: #00d4ff;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 58px);
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: #00d4ff;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            color: #b8c6e5;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            color: #b0bdd5;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: linear-gradient(90deg, #007cf0, #00d4ff);
+            color: white;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px #007cf055;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #00d4ff;
+            color: #00d4ff;
+        }
+
+        .hero-card {
+            width: 300px;
+            min-width: 260px;
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 20px;
+            background: linear-gradient(145deg, #192b4e, #111a30);
+            border: 1px solid #345078;
+            box-shadow: 0 15px 50px #00000055;
+        }
+
+        .code-icon {
+            font-size: 65px;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 20px;
+        }
+
+        .hero-card h2 {
+            color: white;
+        }
+
+        .hero-card p {
+            color: #aab8d2;
+        }
+
+        .card-line {
+            width: 70px;
+            height: 3px;
+            background: #00d4ff;
+            margin: 20px auto;
+        }
+
+        /* COMMON SECTIONS */
+        .section {
+            padding: 85px 10%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 38px;
+            margin-top: 8px;
+        }
+
+        /* ABOUT */
+        .about-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .about-box > div {
+            background: #111c32;
+            border: 1px solid #293c5d;
+            padding: 30px;
+            border-radius: 14px;
+        }
+
+        .about-box h3 {
+            color: #00d4ff;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .about-box p {
+            color: #b5c1d8;
+            margin-bottom: 10px;
+        }
+
+        /* SKILLS */
+        .skills-section,
+        .journey-section {
+            background: #0d1425;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .skill-card {
+            padding: 28px;
+            background: #17243c;
+            border-radius: 12px;
+            border: 1px solid #2b3c5a;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover,
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: #00d4ff;
+        }
+
+        .skill-card span,
+        .project-number {
+            color: #00d4ff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .skill-card h3 {
+            margin: 12px 0;
+        }
+
+        .skill-card p {
+            color: #aebbd2;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            padding: 30px;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #17243c, #111a2d);
+            border: 1px solid #30415f;
+            transition: 0.3s;
+        }
+
+        .project-card h3 {
+            font-size: 21px;
+            margin: 18px 0;
+        }
+
+        .project-card p {
+            color: #b3c0d8;
+            margin-bottom: 25px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tags span {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 20px;
+            color: #00d4ff;
+            background: #073047;
+        }
+
+        /* LEARNING JOURNEY */
+        .journey-box {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .journey-item {
+            padding: 22px 28px;
+            margin-bottom: 18px;
+            background: #17243c;
+            border-left: 4px solid #00d4ff;
+            border-radius: 8px;
+        }
+
+        .journey-item p {
+            color: #aebbd2;
+        }
+
+        /* CONTACT */
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+            background: linear-gradient(145deg, #172b4c, #111a30);
+            border: 1px solid #345078;
+            border-radius: 16px;
+            padding: 45px 25px;
+        }
+
+        .contact-box h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .contact-box p {
+            color: #b5c1d8;
+            margin-bottom: 20px;
+        }
+
+        .email {
+            margin-top: 20px;
+            color: #00d4ff !important;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #050914;
+            border-top: 1px solid #26334d;
+        }
+
+        footer p {
+            color: #8998b5;
+            font-size: 14px;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 650px) {
+            .navbar {
+                flex-wrap: wrap;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+                padding: 15px 0 5px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                padding: 65px 7%;
+            }
+
+            .hero h2 {
+                font-size: 21px;
+            }
+
+            .section {
+                padding: 65px 7%;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .about-box,
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Anuj<span>.</span></h2>
+
+            <button class="menu-btn" id="menuBtn"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>Hi, I'm <span>Anuj Garg</span></h1>
+
+            <h2>B.Tech IoT Engineering Student</h2>
+
+            <p class="hero-description">
+                I am a second-year B.Tech student passionate about
+                Internet of Things, Artificial Intelligence,
+                Machine Learning and Data Structures & Algorithms.
+                I enjoy building innovative projects and exploring
+                new technologies.
+            </p>
+
+            <a href="#projects" class="btn">Explore My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+
+        <div class="hero-card">
+            <div class="code-icon">&lt;/&gt;</div>
+            <h2>ANUJ GARG</h2>
+            <p>B.Tech | Internet of Things</p>
+            <div class="card-line"></div>
+            <p>Building Ideas Into Reality</p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="section-heading">
+            <p>GET TO KNOW ME</p>
+            <h2>About Me</h2>
+        </div>
+
+        <div class="about-box">
+            <div>
+                <h3>Who Am I?</h3>
+                <p>
+                    I am Anuj Garg, a second-year Bachelor of Technology
+                    student at Madhav Institute of Technology and Science,
+                    Gwalior, pursuing Internet of Things (IoT).
+                </p>
+                <p>
+                    I am interested in developing smart systems using
+                    embedded technologies and exploring AI/ML applications.
+                    Currently, I am improving my programming skills through
+                    Data Structures and Algorithms and practical projects.
+                </p>
+            </div>
+
+            <div>
+                <h3>Education</h3>
+                <p><strong>College:</strong> Madhav Institute of Technology and Science</p>
+                <p><strong>Degree:</strong> B.Tech</p>
+                <p><strong>Branch:</strong> Internet of Things (IoT)</p>
+                <p><strong>Year:</strong> Second Year</p>
+                <p><strong>Location:</strong> Gwalior, Madhya Pradesh</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section skills-section" id="skills">
+        <div class="section-heading">
+            <p>WHAT I KNOW</p>
+            <h2>Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <span>01</span>
+                <h3>Programming</h3>
+                <p>C, C++, Java, Python</p>
+            </div>
+
+            <div class="skill-card">
+                <span>02</span>
+                <h3>Data Structures</h3>
+                <p>Arrays, Linked Lists, Stacks, Queues, Trees</p>
+            </div>
+
+            <div class="skill-card">
+                <span>03</span>
+                <h3>IoT & Embedded</h3>
+                <p>Arduino, ESP32, Sensors, Actuators</p>
+            </div>
+
+            <div class="skill-card">
+                <span>04</span>
+                <h3>AI & Machine Learning</h3>
+                <p>OpenCV, YOLOv8, AI/ML Fundamentals</p>
+            </div>
+
+            <div class="skill-card">
+                <span>05</span>
+                <h3>Web Development</h3>
+                <p>HTML, CSS, Basic JavaScript</p>
+            </div>
+
+            <div class="skill-card">
+                <span>06</span>
+                <h3>Tools & Platforms</h3>
+                <p>Git, GitHub, Arduino IDE, Firebase</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+        <div class="section-heading">
+            <p>MY PRACTICAL WORK</p>
+            <h2>Featured Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-number">PROJECT 01</div>
+                <h3>Automatic Water Pump Controller</h3>
+                <p>
+                    An automated water management system that monitors
+                    water levels and controls a pump using an ultrasonic
+                    sensor and Arduino UNO.
+                </p>
+                <div class="tags">
+                    <span>Arduino</span>
+                    <span>IoT</span>
+                    <span>Ultrasonic Sensor</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-number">PROJECT 02</div>
+                <h3>Smart Crowd Density Monitoring</h3>
+                <p>
+                    A smart monitoring project using ESP32-CAM and
+                    computer vision technologies to detect and monitor
+                    crowd density.
+                </p>
+                <div class="tags">
+                    <span>ESP32-CAM</span>
+                    <span>OpenCV</span>
+                    <span>YOLOv8</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-number">PROJECT 03</div>
+                <h3>Pill Alert System</h3>
+                <p>
+                    An IoT-based medicine reminder system that provides
+                    scheduled alerts using ESP32, LCD, buzzer and
+                    Firebase integration.
+                </p>
+                <div class="tags">
+                    <span>ESP32</span>
+                    <span>Firebase</span>
+                    <span>IoT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARNING JOURNEY -->
+    <section class="section journey-section">
+        <div class="section-heading">
+            <p>MY CURRENT FOCUS</p>
+            <h2>Learning Journey</h2>
+        </div>
+
+        <div class="journey-box">
+            <div class="journey-item">
+                <h3>Data Structures & Algorithms</h3>
+                <p>Practicing problem-solving and improving programming logic.</p>
+            </div>
+
+            <div class="journey-item">
+                <h3>Artificial Intelligence & ML</h3>
+                <p>Exploring machine learning concepts and computer vision.</p>
+            </div>
+
+            <div class="journey-item">
+                <h3>Internet of Things</h3>
+                <p>Building smart projects using microcontrollers and sensors.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+        <div class="section-heading">
+            <p>LET'S CONNECT</p>
+            <h2>Contact Me</h2>
+        </div>
+
+        <div class="contact-box">
+            <h3>Have an idea or opportunity?</h3>
+            <p>Feel free to connect with me through email.</p>
+
+            <a href="mailto:asjgarg007@gmail.com" class="btn">
+                Send Me an Email
+            </a>
+
+            <p class="email">asjgarg007@gmail.com</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Anuj Garg | Designed with HTML, CSS & JavaScript</p>
+        <p>Learning • Building • Innovating</p>
+    </footer>
+
+    <!-- MOBILE MENU JAVASCRIPT -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+
+            const isExpanded = navLinks.classList.contains("active");
+            menuBtn.setAttribute("aria-expanded", isExpanded);
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+                menuBtn.setAttribute("aria-expanded", "false");
+            });
+        });
+    </script>
+
+</body>
+</html>
+```
